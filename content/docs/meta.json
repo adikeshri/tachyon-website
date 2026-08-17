@@ -1,0 +1,24 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "index",
+    "getting-started",
+    "installation",
+    "quickstart",
+    "---Concepts---",
+    "concepts",
+    "collections",
+    "documents",
+    "---Search---",
+    "searching",
+    "filtering",
+    "sorting",
+    "faceting",
+    "typo-tolerance",
+    "relevance-bm25",
+    "persistence",
+    "---Operations---",
+    "configuration",
+    "deployment"
+  ]
+}

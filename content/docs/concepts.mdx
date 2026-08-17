@@ -1,0 +1,60 @@
+---
+title: Concepts
+description: The vocabulary Tachyon uses — collections, documents, fields, segments, and more.
+---
+
+## Collection
+
+A named group of documents sharing one schema — roughly equivalent to a table
+or an index in other systems. See [Collections](/docs/collections).
+
+## Document
+
+A single searchable record: a flat JSON object. Every document has an `id`,
+implicit and never declared as a field. Field names starting with `_` are
+reserved. See [Documents](/docs/documents).
+
+## Field
+
+A named, typed value on a document, declared on the collection's schema —
+`text`, `keyword`, `int`, `float`, `bool`, or `date`. A field is only
+filterable, sortable, or facetable if the schema says so explicitly; text is
+always searched.
+
+## Index
+
+The inverted index maps tokens to the documents containing them, built as
+documents are added. It's what makes full-text search fast: instead of
+scanning every document, Tachyon looks up the (typically short) list of
+documents containing a given term.
+
+## Token
+
+The unit the tokenizer produces from text: roughly, a run of alphanumeric
+characters, lowercased and Unicode-normalized. Tachyon does not stem words or
+strip stop words — `"running"` and `"run"` are different tokens.
+
+## Ranking
+
+Search results are scored with BM25, a standard lexical relevance function
+that rewards term frequency in a document while discounting terms that are
+common across the whole collection. See [Relevance & BM25](/docs/relevance-bm25).
+
+## Filter
+
+A boolean expression over fields declared `filter: true` (or `facet`/`sort`)
+that narrows a search to matching documents without affecting ranking. See
+[Filtering](/docs/filtering).
+
+## Facet
+
+A count of how many matching documents hold each value of a field declared
+`facet: true` — the data behind a "Brand (12) / Category (8)" style sidebar.
+See [Faceting](/docs/faceting).
+
+## Segment
+
+An immutable, memory-mapped chunk of a collection's index on disk. New
+documents accumulate in memory (a *memtable*) and are periodically flushed
+into a new segment; segments are later folded together by a background
+merge. See [Persistence](/docs/persistence).

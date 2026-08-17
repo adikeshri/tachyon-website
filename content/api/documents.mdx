@@ -1,0 +1,106 @@
+---
+title: Documents
+description: Index, fetch, and delete documents within a collection.
+---
+
+## Index documents
+
+<Callout type="info">Requires the admin key.</Callout>
+
+```
+POST /collections/{name}/documents
+```
+
+Accepts a single flat JSON document object, or a JSON array of documents,
+indexed as one batch. `id` is implicit — don't declare it as a schema field.
+Indexing an existing `id` again replaces that document.
+
+<Tabs items={['cURL', 'JavaScript', 'Python', 'Rust']}>
+<Tab value="cURL">
+```bash
+curl -X POST localhost:8108/collections/products/documents \
+  -H 'Content-Type: application/json' \
+  -H 'x-tachyon-api-key: your-admin-key' \
+  -d '[
+    {"id": "1", "title": "Wireless Mouse", "brand": "Logitech", "price": 2999},
+    {"id": "2", "title": "Mechanical Keyboard", "brand": "Razer", "price": 8999}
+  ]'
+```
+</Tab>
+<Tab value="JavaScript">
+```js
+await fetch("http://localhost:8108/collections/products/documents", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-tachyon-api-key": "your-admin-key",
+  },
+  body: JSON.stringify([
+    { id: "1", title: "Wireless Mouse", brand: "Logitech", price: 2999 },
+    { id: "2", title: "Mechanical Keyboard", brand: "Razer", price: 8999 },
+  ]),
+});
+```
+</Tab>
+<Tab value="Python">
+```python
+import requests
+
+requests.post(
+    "http://localhost:8108/collections/products/documents",
+    headers={"x-tachyon-api-key": "your-admin-key"},
+    json=[
+        {"id": "1", "title": "Wireless Mouse", "brand": "Logitech", "price": 2999},
+        {"id": "2", "title": "Mechanical Keyboard", "brand": "Razer", "price": 8999},
+    ],
+)
+```
+</Tab>
+<Tab value="Rust">
+```rust
+let client = reqwest::Client::new();
+client
+    .post("http://localhost:8108/collections/products/documents")
+    .header("x-tachyon-api-key", "your-admin-key")
+    .json(&serde_json::json!([
+        {"id": "1", "title": "Wireless Mouse", "brand": "Logitech", "price": 2999},
+        {"id": "2", "title": "Mechanical Keyboard", "brand": "Razer", "price": 8999}
+    ]))
+    .send()
+    .await?;
+```
+</Tab>
+</Tabs>
+
+**Response** — a `BatchReport`. Each document in the batch is indexed
+independently, so a failure in one doesn't fail the rest:
+
+```json
+{
+  "num_indexed": 2,
+  "num_failed": 0,
+  "results": [
+    { "success": true, "id": "1", "error": null, "code": null },
+    { "success": true, "id": "2", "error": null, "code": null }
+  ]
+}
+```
+
+## Fetch a document
+
+```
+GET /collections/{name}/documents/{id}
+```
+
+Requires the admin or search key. Returns the document, or
+`404 document_not_found`.
+
+## Delete a document
+
+<Callout type="info">Requires the admin key.</Callout>
+
+```
+DELETE /collections/{name}/documents/{id}
+```
+
+Takes effect on subsequent searches immediately.

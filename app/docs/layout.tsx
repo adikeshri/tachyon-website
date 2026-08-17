@@ -1,0 +1,11 @@
+import { DocsLayout } from "fumadocs-ui/layouts/docs";
+import { docsSource } from "@/lib/source.docs";
+import { baseOptions } from "@/lib/layout.shared";
+
+export default function Layout({ children }: LayoutProps<"/docs">) {
+  return (
+    <DocsLayout tree={docsSource.getPageTree()} {...baseOptions()}>
+      {children}
+    </DocsLayout>
+  );
+}
