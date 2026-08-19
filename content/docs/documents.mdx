@@ -12,6 +12,8 @@ declared as a schema field, and field names starting with `_` are reserved.
 `POST /collections/{name}/documents` accepts either a single document object
 or a JSON array of documents, indexed as one batch:
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
 ```bash
 curl -X POST localhost:8108/collections/products/documents \
   -H 'Content-Type: application/json' \
@@ -20,6 +22,43 @@ curl -X POST localhost:8108/collections/products/documents \
     {"id": "2", "title": "Mechanical Keyboard", "brand": "Razer", "price": 8999}
   ]'
 ```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+await client.collection('products').documents.index([
+  { id: '1', title: 'Wireless Mouse', brand: 'Logitech', price: 2999 },
+  { id: '2', title: 'Mechanical Keyboard', brand: 'Razer', price: 8999 },
+]);
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+client.collection("products").documents.index([
+    {"id": "1", "title": "Wireless Mouse", "brand": "Logitech", "price": 2999},
+    {"id": "2", "title": "Mechanical Keyboard", "brand": "Razer", "price": 8999},
+])
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+await client.Collection("products").Documents.IndexAsync(
+    new Document { ["id"] = "1", ["title"] = "Wireless Mouse", ["brand"] = "Logitech", ["price"] = 2999 },
+    new Document { ["id"] = "2", ["title"] = "Mechanical Keyboard", ["brand"] = "Razer", ["price"] = 8999 });
+```
+</Tab>
+</Tabs>
 
 Each document in a batch is indexed independently — one invalid document
 doesn't fail the rest of the batch. The response reports per-document
@@ -50,3 +89,43 @@ underlying segment data is only physically reclaimed on the next merge — see
 [Persistence](/docs/persistence).
 
 Full request/response shapes: [API Reference → Documents](/api/documents).
+
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
+```bash
+curl localhost:8108/collections/products/documents/1
+curl -X DELETE localhost:8108/collections/products/documents/1
+```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+const doc = await client.collection('products').documents.retrieve('1');
+await client.collection('products').documents.delete('1');
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+doc = client.collection("products").documents.retrieve("1")
+client.collection("products").documents.delete("1")
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+var collection = client.Collection("products");
+var doc = await collection.Documents.RetrieveAsync("1");
+await collection.Documents.DeleteAsync("1");
+```
+</Tab>
+</Tabs>

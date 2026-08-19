@@ -17,6 +17,8 @@
     "typo-tolerance",
     "relevance-bm25",
     "persistence",
+    "---SDKs---",
+    "sdks",
     "---Operations---",
     "configuration",
     "deployment"

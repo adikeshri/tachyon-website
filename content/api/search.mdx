@@ -26,49 +26,51 @@ GET /collections/{name}/search
 | `typo_tolerance` | bool | collection setting | Override typo tolerance for this query |
 | `match_mode` | `"all"` \| `"any"` | `"all"` | Whether every `query_by` term must match |
 
-<Tabs items={['cURL', 'JavaScript', 'Python', 'Rust']}>
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
 <Tab value="cURL">
 ```bash
 curl 'localhost:8108/collections/products/search?q=wireless+mouse&filter=price:<5000&sort=_text_match:desc' \
   -H 'x-tachyon-api-key: your-search-key'
 ```
 </Tab>
-<Tab value="JavaScript">
-```js
-const params = new URLSearchParams({
-  q: "wireless mouse",
-  filter: "price:<5000",
-  sort: "_text_match:desc",
-});
-await fetch(`http://localhost:8108/collections/products/search?${params}`, {
-  headers: { "x-tachyon-api-key": "your-search-key" },
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108', apiKey: 'your-search-key' });
+
+const results = await client.collection('products').search({
+  q: 'wireless mouse',
+  filter: 'price:<5000',
+  sort: '_text_match:desc',
 });
 ```
 </Tab>
 <Tab value="Python">
 ```python
-import requests
+from tachyon_sdk import Tachyon
 
-requests.get(
-    "http://localhost:8108/collections/products/search",
-    headers={"x-tachyon-api-key": "your-search-key"},
-    params={"q": "wireless mouse", "filter": "price:<5000", "sort": "_text_match:desc"},
+client = Tachyon(url="http://localhost:8108", api_key="your-search-key")
+
+results = client.collection("products").search(
+    q="wireless mouse",
+    filter="price:<5000",
+    sort="_text_match:desc",
 )
 ```
 </Tab>
-<Tab value="Rust">
-```rust
-let client = reqwest::Client::new();
-client
-    .get("http://localhost:8108/collections/products/search")
-    .header("x-tachyon-api-key", "your-search-key")
-    .query(&[
-        ("q", "wireless mouse"),
-        ("filter", "price:<5000"),
-        ("sort", "_text_match:desc"),
-    ])
-    .send()
-    .await?;
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108", ApiKey = "your-search-key" });
+
+var results = await client.Collection("products").SearchAsync(new SearchParams
+{
+    Q = "wireless mouse",
+    Filter = "price:<5000",
+    Sort = "_text_match:desc",
+});
 ```
 </Tab>
 </Tabs>

@@ -23,12 +23,81 @@ sort=_text_match:desc,price:asc
 
 Cheapest first:
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
 ```bash
 curl 'localhost:8108/collections/products/search?q=keyboard&sort=price:asc'
 ```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+const results = await client.collection('products').search({ q: 'keyboard', sort: 'price:asc' });
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+results = client.collection("products").search(q="keyboard", sort="price:asc")
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+var results = await client.Collection("products").SearchAsync(new SearchParams { Q = "keyboard", Sort = "price:asc" });
+```
+</Tab>
+</Tabs>
 
 Most relevant first, then cheapest as a tiebreaker:
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
 ```bash
 curl 'localhost:8108/collections/products/search?q=keyboard&sort=_text_match:desc,price:asc'
 ```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+const results = await client.collection('products').search({
+  q: 'keyboard',
+  sort: '_text_match:desc,price:asc',
+});
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+results = client.collection("products").search(q="keyboard", sort="_text_match:desc,price:asc")
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+var results = await client.Collection("products").SearchAsync(new SearchParams
+{
+    Q = "keyboard",
+    Sort = "_text_match:desc,price:asc",
+});
+```
+</Tab>
+</Tabs>

@@ -33,7 +33,7 @@ Each entry in `fields`:
 | `optional` | bool | `true` | Documents may omit this field |
 | `boost` | float | — | Relevance multiplier for this field |
 
-<Tabs items={['cURL', 'JavaScript', 'Python', 'Rust']}>
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
 <Tab value="cURL">
 ```bash
 curl -X POST localhost:8108/collections \
@@ -50,62 +50,57 @@ curl -X POST localhost:8108/collections \
   }'
 ```
 </Tab>
-<Tab value="JavaScript">
-```js
-await fetch("http://localhost:8108/collections", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    "x-tachyon-api-key": "your-admin-key",
-  },
-  body: JSON.stringify({
-    name: "products",
-    fields: [
-      { name: "title", type: "text" },
-      { name: "description", type: "text" },
-      { name: "brand", type: "keyword", facet: true },
-      { name: "price", type: "int", filter: true, sort: true },
-    ],
-  }),
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108', apiKey: 'your-admin-key' });
+
+await client.collections.create({
+  name: 'products',
+  fields: [
+    { name: 'title', type: 'text' },
+    { name: 'description', type: 'text' },
+    { name: 'brand', type: 'keyword', facet: true },
+    { name: 'price', type: 'int', filter: true, sort: true },
+  ],
 });
 ```
 </Tab>
 <Tab value="Python">
 ```python
-import requests
+from tachyon_sdk import Tachyon
 
-requests.post(
-    "http://localhost:8108/collections",
-    headers={"x-tachyon-api-key": "your-admin-key"},
-    json={
-        "name": "products",
-        "fields": [
-            {"name": "title", "type": "text"},
-            {"name": "description", "type": "text"},
-            {"name": "brand", "type": "keyword", "facet": True},
-            {"name": "price", "type": "int", "filter": True, "sort": True},
-        ],
-    },
-)
+client = Tachyon(url="http://localhost:8108", api_key="your-admin-key")
+
+client.collections.create({
+    "name": "products",
+    "fields": [
+        {"name": "title", "type": "text"},
+        {"name": "description", "type": "text"},
+        {"name": "brand", "type": "keyword", "facet": True},
+        {"name": "price", "type": "int", "filter": True, "sort": True},
+    ],
+})
 ```
 </Tab>
-<Tab value="Rust">
-```rust
-let client = reqwest::Client::new();
-client
-    .post("http://localhost:8108/collections")
-    .header("x-tachyon-api-key", "your-admin-key")
-    .json(&serde_json::json!({
-        "name": "products",
-        "fields": [
-            {"name": "title", "type": "text"},
-            {"name": "description", "type": "text"},
-            {"name": "brand", "type": "keyword", "facet": true},
-            {"name": "price", "type": "int", "filter": true, "sort": true}
-        ]
-    }))
-    .send()
-    .await?;
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108", ApiKey = "your-admin-key" });
+
+await client.Collections.CreateAsync(new CollectionSchema
+{
+    Name = "products",
+    Fields =
+    [
+        new FieldSchema { Name = "title", Type = FieldType.Text },
+        new FieldSchema { Name = "description", Type = FieldType.Text },
+        new FieldSchema { Name = "brand", Type = FieldType.Keyword, Facet = true },
+        new FieldSchema { Name = "price", Type = FieldType.Int, Filter = true, Sort = true },
+    ],
+});
 ```
 </Tab>
 </Tabs>

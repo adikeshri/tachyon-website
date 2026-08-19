@@ -19,6 +19,77 @@ collection's fields after it's created.
 }
 ```
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
+```bash
+curl -X POST localhost:8108/collections \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "name": "products",
+    "fields": [
+      {"name": "title", "type": "text"},
+      {"name": "brand", "type": "keyword", "facet": true},
+      {"name": "price", "type": "int", "filter": true, "sort": true}
+    ],
+    "default_sorting_field": "price"
+  }'
+```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+await client.collections.create({
+  name: 'products',
+  fields: [
+    { name: 'title', type: 'text' },
+    { name: 'brand', type: 'keyword', facet: true },
+    { name: 'price', type: 'int', filter: true, sort: true },
+  ],
+  default_sorting_field: 'price',
+});
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+client.collections.create({
+    "name": "products",
+    "fields": [
+        {"name": "title", "type": "text"},
+        {"name": "brand", "type": "keyword", "facet": True},
+        {"name": "price", "type": "int", "filter": True, "sort": True},
+    ],
+    "default_sorting_field": "price",
+})
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+await client.Collections.CreateAsync(new CollectionSchema
+{
+    Name = "products",
+    Fields =
+    [
+        new FieldSchema { Name = "title", Type = FieldType.Text },
+        new FieldSchema { Name = "brand", Type = FieldType.Keyword, Facet = true },
+        new FieldSchema { Name = "price", Type = FieldType.Int, Filter = true, Sort = true },
+    ],
+    DefaultSortingField = "price",
+});
+```
+</Tab>
+</Tabs>
+
 ## Field types
 
 | Type | Description |
@@ -72,3 +143,46 @@ creation time:
 
 `GET`/`POST` responses include `num_documents` and `num_segments` alongside
 the schema. Full parameter and response details: [API Reference → Collections](/api/collections).
+
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
+```bash
+curl localhost:8108/collections
+curl localhost:8108/collections/products
+curl -X DELETE localhost:8108/collections/products
+```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+const all = await client.collections.list();
+const one = await client.collections.retrieve('products');
+await client.collections.delete('products');
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+all_collections = client.collections.list()
+one = client.collections.retrieve("products")
+client.collections.delete("products")
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+var all = await client.Collections.ListAsync();
+var one = await client.Collections.RetrieveAsync("products");
+await client.Collections.DeleteAsync("products");
+```
+</Tab>
+</Tabs>

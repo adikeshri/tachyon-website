@@ -36,9 +36,40 @@ on the [Configuration](/docs/configuration) page.
 
 ## Verifying it's running
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
 ```bash
 curl localhost:8108/health
 ```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+await client.health();
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+client.health()
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+await client.HealthAsync();
+```
+</Tab>
+</Tabs>
 
 A running instance also serves interactive API documentation (Swagger UI) at
 `/docs` and the raw OpenAPI schema at `/api-docs/openapi.json` — useful for

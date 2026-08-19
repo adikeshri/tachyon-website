@@ -27,6 +27,69 @@ increasing its contribution to a document's score relative to other fields:
 { "name": "title", "type": "text", "boost": 2.0 }
 ```
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
+```bash
+curl -X POST localhost:8108/collections \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "name": "products",
+    "fields": [
+      {"name": "title", "type": "text", "boost": 2.0},
+      {"name": "description", "type": "text"}
+    ]
+  }'
+```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+await client.collections.create({
+  name: 'products',
+  fields: [
+    { name: 'title', type: 'text', boost: 2.0 },
+    { name: 'description', type: 'text' },
+  ],
+});
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+client.collections.create({
+    "name": "products",
+    "fields": [
+        {"name": "title", "type": "text", "boost": 2.0},
+        {"name": "description", "type": "text"},
+    ],
+})
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+await client.Collections.CreateAsync(new CollectionSchema
+{
+    Name = "products",
+    Fields =
+    [
+        new FieldSchema { Name = "title", Type = FieldType.Text, Boost = 2.0 },
+        new FieldSchema { Name = "description", Type = FieldType.Text },
+    ],
+});
+```
+</Tab>
+</Tabs>
+
 ## Query execution
 
 For multi-term queries, Tachyon uses block-max WAND query pruning to skip

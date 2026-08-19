@@ -23,6 +23,7 @@ const completed = [
   "Docker image",
   "Prometheus metrics",
   "API-key authentication",
+  "Client SDKs",
 ];
 
 const planned = [
@@ -35,7 +36,6 @@ const planned = [
   "Result highlighting",
   "Geo search",
   "Nested documents",
-  "Client SDKs",
   "Reproducible, published benchmark suite",
 ];
 

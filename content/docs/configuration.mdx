@@ -32,12 +32,44 @@ fine on `localhost` during development, and not fine on a network anyone
 else can reach.
 
 Once either key is set, requests must present it in the
-`x-tachyon-api-key` header:
+`x-tachyon-api-key` header. Every SDK takes the key once, as a client
+option, rather than as a per-request header:
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
 ```bash
 curl localhost:8108/collections \
   -H 'x-tachyon-api-key: your-admin-key'
 ```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108', apiKey: 'your-admin-key' });
+
+await client.collections.list();
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108", api_key="your-admin-key")
+
+client.collections.list()
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108", ApiKey = "your-admin-key" });
+
+await client.Collections.ListAsync();
+```
+</Tab>
+</Tabs>
 
 - **Admin key** — full read and write access to every route.
 - **Search key** — read-only: any request whose HTTP method isn't

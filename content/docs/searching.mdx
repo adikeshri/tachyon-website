@@ -46,9 +46,49 @@ GET /collections/{name}/search
 
 Page through results with `limit`/`offset`:
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
 ```bash
 curl 'localhost:8108/collections/products/search?q=keyboard&limit=20&offset=40'
 ```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+const results = await client.collection('products').search({
+  q: 'keyboard',
+  limit: 20,
+  offset: 40,
+});
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+results = client.collection("products").search(q="keyboard", limit=20, offset=40)
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+var results = await client.Collection("products").SearchAsync(new SearchParams
+{
+    Q = "keyboard",
+    Limit = 20,
+    Offset = 40,
+});
+```
+</Tab>
+</Tabs>
 
 `offset + limit` is capped at `10,000` — for deep pagination past that,
 narrow the query with a `filter` instead.
@@ -64,9 +104,40 @@ tracked as a possible addition on the [Roadmap](/roadmap).
 `GET /collections/{name}/suggest` completes the last token of a partial
 query, prefix- and typo-tolerant, ordered by term frequency:
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
 ```bash
 curl 'localhost:8108/collections/products/suggest?q=key&query_by=title'
 ```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+const suggestions = await client.collection('products').suggest({ q: 'key', queryBy: 'title' });
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+suggestions = client.collection("products").suggest(q="key", query_by="title")
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+var suggestions = await client.Collection("products").SuggestAsync(new SuggestParams { Q = "key", QueryBy = ["title"] });
+```
+</Tab>
+</Tabs>
 
 ```json
 {

@@ -15,7 +15,7 @@ Accepts a single flat JSON document object, or a JSON array of documents,
 indexed as one batch. `id` is implicit — don't declare it as a schema field.
 Indexing an existing `id` again replaces that document.
 
-<Tabs items={['cURL', 'JavaScript', 'Python', 'Rust']}>
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
 <Tab value="cURL">
 ```bash
 curl -X POST localhost:8108/collections/products/documents \
@@ -27,47 +27,39 @@ curl -X POST localhost:8108/collections/products/documents \
   ]'
 ```
 </Tab>
-<Tab value="JavaScript">
-```js
-await fetch("http://localhost:8108/collections/products/documents", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    "x-tachyon-api-key": "your-admin-key",
-  },
-  body: JSON.stringify([
-    { id: "1", title: "Wireless Mouse", brand: "Logitech", price: 2999 },
-    { id: "2", title: "Mechanical Keyboard", brand: "Razer", price: 8999 },
-  ]),
-});
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108', apiKey: 'your-admin-key' });
+
+await client.collection('products').documents.index([
+  { id: '1', title: 'Wireless Mouse', brand: 'Logitech', price: 2999 },
+  { id: '2', title: 'Mechanical Keyboard', brand: 'Razer', price: 8999 },
+]);
 ```
 </Tab>
 <Tab value="Python">
 ```python
-import requests
+from tachyon_sdk import Tachyon
 
-requests.post(
-    "http://localhost:8108/collections/products/documents",
-    headers={"x-tachyon-api-key": "your-admin-key"},
-    json=[
-        {"id": "1", "title": "Wireless Mouse", "brand": "Logitech", "price": 2999},
-        {"id": "2", "title": "Mechanical Keyboard", "brand": "Razer", "price": 8999},
-    ],
-)
+client = Tachyon(url="http://localhost:8108", api_key="your-admin-key")
+
+client.collection("products").documents.index([
+    {"id": "1", "title": "Wireless Mouse", "brand": "Logitech", "price": 2999},
+    {"id": "2", "title": "Mechanical Keyboard", "brand": "Razer", "price": 8999},
+])
 ```
 </Tab>
-<Tab value="Rust">
-```rust
-let client = reqwest::Client::new();
-client
-    .post("http://localhost:8108/collections/products/documents")
-    .header("x-tachyon-api-key", "your-admin-key")
-    .json(&serde_json::json!([
-        {"id": "1", "title": "Wireless Mouse", "brand": "Logitech", "price": 2999},
-        {"id": "2", "title": "Mechanical Keyboard", "brand": "Razer", "price": 8999}
-    ]))
-    .send()
-    .await?;
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108", ApiKey = "your-admin-key" });
+
+await client.Collection("products").Documents.IndexAsync(
+    new Document { ["id"] = "1", ["title"] = "Wireless Mouse", ["brand"] = "Logitech", ["price"] = 2999 },
+    new Document { ["id"] = "2", ["title"] = "Mechanical Keyboard", ["brand"] = "Razer", ["price"] = 8999 });
 ```
 </Tab>
 </Tabs>

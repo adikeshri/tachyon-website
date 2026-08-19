@@ -43,6 +43,56 @@ price:[100..500]
 Ranges (`[a..b]`) are inclusive on both ends. Set membership (`[a,b,c]`)
 matches if the field equals any listed value.
 
+## In a search request
+
+The filter expression is a plain string, passed through unmodified —
+constructing it is on you (watch for injection if any part comes from user
+input):
+
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
+```bash
+curl -G 'localhost:8108/collections/products/search' \
+  --data-urlencode 'q=mouse' \
+  --data-urlencode 'filter=brand:=Logitech && price:<5000'
+```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+const results = await client.collection('products').search({
+  q: 'mouse',
+  filter: 'brand:=Logitech && price:<5000',
+});
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+results = client.collection("products").search(q="mouse", filter="brand:=Logitech && price:<5000")
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+var results = await client.Collection("products").SearchAsync(new SearchParams
+{
+    Q = "mouse",
+    Filter = "brand:=Logitech && price:<5000",
+});
+```
+</Tab>
+</Tabs>
+
 ## Notes
 
 - Using a field that isn't declared `filter`, `facet`, or `sort` returns a

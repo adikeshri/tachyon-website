@@ -7,9 +7,43 @@ The `facet` search parameter takes a comma-separated list of fields declared
 `facet: true`, and returns a value → count breakdown for each, computed over
 **every** matching document — not just the current page:
 
+<Tabs items={['cURL', 'TypeScript', 'Python', 'C#']}>
+<Tab value="cURL">
 ```bash
 curl 'localhost:8108/collections/products/search?q=keyboard&facet=brand'
 ```
+</Tab>
+<Tab value="TypeScript">
+```ts
+import { Tachyon } from 'tachyon-sdk';
+
+const client = new Tachyon({ url: 'http://localhost:8108' });
+
+const results = await client.collection('products').search({ q: 'keyboard', facet: ['brand'] });
+console.log(results.facets?.brand);
+```
+</Tab>
+<Tab value="Python">
+```python
+from tachyon_sdk import Tachyon
+
+client = Tachyon(url="http://localhost:8108")
+
+results = client.collection("products").search(q="keyboard", facet=["brand"])
+print(results["facets"]["brand"])
+```
+</Tab>
+<Tab value="C#">
+```csharp
+using Tachyon.Sdk;
+
+var client = new TachyonClient(new TachyonClientOptions { Url = "http://localhost:8108" });
+
+var results = await client.Collection("products").SearchAsync(new SearchParams { Q = "keyboard", Facet = ["brand"] });
+Console.WriteLine(results.Facets?["brand"]);
+```
+</Tab>
+</Tabs>
 
 ```json
 {
