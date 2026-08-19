@@ -9,7 +9,7 @@ const changelog = defineDocs({
     schema: pageSchema.extend({
       date: z.coerce.date(),
       url: z.string(),
-      kind: z.enum(["server", "sdk"]),
+      kind: z.enum(["engine", "sdk"]),
     }),
   },
 });

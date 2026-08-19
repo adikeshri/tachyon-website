@@ -69,7 +69,7 @@ export default function ChangelogPage() {
                         : "bg-muted text-muted-foreground"
                     }`}
                   >
-                    {isSdk ? "SDK" : "Server"}
+                    {isSdk ? "SDK" : "Engine"}
                   </span>
                   <time
                     dateTime={date.toISOString()}
