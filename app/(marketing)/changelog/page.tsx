@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ExternalLink } from "lucide-react";
 import { changelogSource } from "@/lib/source.changelog";
 import { getMDXComponents } from "@/components/mdx";
 import { GITHUB_URL } from "@/lib/github";
@@ -9,6 +10,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/changelog" },
 };
 
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+});
+
 export default function ChangelogPage() {
   const entries = changelogSource
     .getPages()
@@ -18,7 +25,7 @@ export default function ChangelogPage() {
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <h1 className="text-3xl font-semibold tracking-tight">Changelog</h1>
       <p className="mt-4 text-lg text-muted-foreground">
-        Release history for Tachyon, newest first.
+        Release history for Tachyon and its SDKs, newest first.
       </p>
 
       {entries.length === 0 ? (
@@ -39,21 +46,61 @@ export default function ChangelogPage() {
           </p>
         </div>
       ) : (
-        <div className="mt-10 flex flex-col gap-12">
+        <ol className="mt-12 flex flex-col gap-9 border-l border-border pl-6 sm:pl-8">
           {entries.map((entry) => {
+            const { title, description, date, url, kind } = entry.data;
+            const isSdk = kind === "sdk";
             const MDX = entry.data.body;
+
             return (
-              <article key={entry.url} className="border-t border-border pt-8 first:border-t-0 first:pt-0">
-                <h2 className="text-xl font-semibold tracking-tight">
-                  {entry.data.title}
-                </h2>
-                <div className="prose-tight mt-4 text-muted-foreground">
+              <li key={entry.url} className="relative">
+                <span
+                  className={`absolute top-1.5 -left-[29px] size-2.5 rounded-full border-2 border-background sm:-left-[37px] ${
+                    isSdk ? "bg-accent" : "bg-foreground"
+                  }`}
+                  aria-hidden
+                />
+
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase ${
+                      isSdk
+                        ? "bg-accent/10 text-accent"
+                        : "bg-muted text-muted-foreground"
+                    }`}
+                  >
+                    {isSdk ? "SDK" : "Server"}
+                  </span>
+                  <time
+                    dateTime={date.toISOString()}
+                    className="text-xs text-muted-foreground"
+                  >
+                    {dateFormatter.format(date)}
+                  </time>
+                </div>
+
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-1.5 inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight hover:text-accent"
+                >
+                  {title}
+                  <ExternalLink
+                    className="size-3.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+                    aria-hidden
+                  />
+                </a>
+
+                <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+
+                <div className="prose-tight mt-2 text-sm text-muted-foreground [&_a]:text-accent [&_a]:hover:underline [&_li]:mt-1 [&_ul]:list-disc [&_ul]:pl-5">
                   <MDX components={getMDXComponents()} />
                 </div>
-              </article>
+              </li>
             );
           })}
-        </div>
+        </ol>
       )}
     </div>
   );

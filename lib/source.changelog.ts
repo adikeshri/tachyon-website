@@ -6,7 +6,11 @@ import { z } from "zod";
 const changelog = defineDocs({
   dir: "content/changelog",
   docs: {
-    schema: pageSchema.extend({ date: z.coerce.date() }),
+    schema: pageSchema.extend({
+      date: z.coerce.date(),
+      url: z.string(),
+      kind: z.enum(["server", "sdk"]),
+    }),
   },
 });
 
