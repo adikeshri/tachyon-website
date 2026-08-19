@@ -10,7 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function ChangelogPage() {
-  const entries = changelogSource.getPages();
+  const entries = changelogSource
+    .getPages()
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">

@@ -1,0 +1,14 @@
+---
+title: v1.1.0
+description: Security fixes and query/storage performance work.
+date: 2026-08-14T14:00:22Z
+---
+
+*August 14, 2026 — `docker pull adikeshri/tachyon:1.1.0`*
+
+- Fixed reliability bugs and optimized hot paths across the query and
+  storage layers.
+- The runtime image no longer depends on `wget` for its Docker
+  `HEALTHCHECK` — it now runs `tachyon --healthcheck`, a native check
+  against a locally running instance. See
+  [Installation](/docs/installation).

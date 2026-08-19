@@ -1,0 +1,14 @@
+---
+title: v2.0.0
+description: Disk-backed segments, lazy mmap'd reads, and tiered background merges.
+date: 2026-08-16T00:52:00Z
+---
+
+*August 16, 2026 — `docker pull adikeshri/tachyon:2.0.0`*
+
+- Added a disk segment writer with lazy, memory-mapped reads — postings,
+  columnar field values, and document bodies are decoded only for what a
+  given query actually touches.
+- Segments are now folded together by tiered background merges instead of
+  accumulating indefinitely, bounding query latency as a collection grows.
+  See [Persistence](/docs/persistence).

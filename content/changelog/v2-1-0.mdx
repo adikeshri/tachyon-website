@@ -1,0 +1,12 @@
+---
+title: v2.1.0
+description: True block-max WAND query pruning.
+date: 2026-08-17T17:12:48Z
+---
+
+*August 17, 2026 — `docker pull adikeshri/tachyon:2.1.0`*
+
+- Query execution now uses true block-max WAND pruning to skip blocks of
+  postings that can't possibly affect the current top-K results, rather than
+  scoring every candidate document exhaustively. See
+  [Relevance & BM25 → Query execution](/docs/relevance-bm25#query-execution).

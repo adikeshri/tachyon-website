@@ -1,8 +1,13 @@
 import { defineDocs } from "fumadocs-mdx/macro";
 import { loader } from "fumadocs-core/source";
+import { pageSchema } from "fumadocs-core/source/schema";
+import { z } from "zod";
 
 const changelog = defineDocs({
   dir: "content/changelog",
+  docs: {
+    schema: pageSchema.extend({ date: z.coerce.date() }),
+  },
 });
 
 export const changelogSource = loader({

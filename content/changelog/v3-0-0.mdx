@@ -1,0 +1,37 @@
+---
+title: v3.0.0
+description: 2–2.7× faster broad-query search, up to 31× faster autocomplete — zero API changes.
+date: 2026-08-18T13:58:43Z
+---
+
+*August 18, 2026 — `docker pull adikeshri/tachyon:3.0.0`*
+
+Eliminates the dominant sources of per-document overhead in the search path —
+allocation churn, dynamic-dispatch fan-out, and repeated segment-column
+decoding — with no behavioral or API changes.
+
+- WAND scoring reuses a scratch buffer across documents instead of allocating
+  fresh per-document structures, and defers decoding match positions until a
+  document is confirmed worth fully scoring.
+- The query executor caches each posting frontier's current document and
+  each source lookup's owning segment, removing scans that previously ran on
+  every document visited.
+- On-disk segment columns (used by filters and facets) are now decoded once
+  per segment and cached, instead of being fully re-decoded on every query —
+  this was the specific bug making filtered searches slower than unfiltered
+  ones despite touching fewer documents.
+- Autocomplete's per-term suggestion counting now reads a stored count
+  directly when nothing has been deleted, instead of decoding and filtering
+  a full posting list.
+- The benchmark harness gained `--vocab-scale`, `--max-memtable-docs`, and
+  `--concurrency` flags, the last producing a sustained-throughput number
+  directly comparable to competitor benchmarks (315 concurrent queries/sec
+  measured, vs. a 104 reference point).
+
+**Measured impact** (same corpus, same machine, before → after):
+
+- Search p95 @ 1M docs: 51.3ms → 31.6ms; @ 5M docs: 259.5ms → 160.3ms
+- Search + filter mean @ 5M docs: 232.7ms → 116.5ms
+- Autocomplete p95 @ 5M docs: 18.3ms → 1.4ms — now passes its 5ms target at
+  every scale tested
+- Concurrent throughput: previously unmeasured; now 315 queries/sec sustained
