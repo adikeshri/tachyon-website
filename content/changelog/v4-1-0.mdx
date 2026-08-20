@@ -1,0 +1,12 @@
+---
+title: v4.1.0
+description: Merges no longer hold the collection write lock for their full duration — worst-case concurrent search stall during indexing drops from 1.92s to 233ms.
+date: 2026-08-20T10:48:53Z
+url: https://github.com/adikeshri/tachyon/releases/tag/v4.1.0
+kind: engine
+---
+
+- Merging splits into snapshot → build → swap; only snapshot/swap hold the
+  collection's write lock, not the full merge.
+- Fixed a tombstone-pruning bug (segment presence bitmap vs. declared range)
+  surfaced by the new off-lock timing.
