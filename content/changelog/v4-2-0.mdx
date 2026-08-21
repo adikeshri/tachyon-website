@@ -1,0 +1,11 @@
+---
+title: v4.2.0
+description: Flushes no longer hold the write lock for the encode, only for seal and commit — worst-case concurrent search latency during ingest drops from 233ms to 106ms.
+date: 2026-08-21T23:48:06Z
+url: https://github.com/adikeshri/tachyon/releases/tag/v4.2.0
+kind: engine
+---
+
+- Mirrors v4.1.0's merge fix: flushes now hold the write lock only for a
+  brief seal and commit, not the full encode.
+- Also much less variable run-to-run.
