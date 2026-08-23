@@ -1,0 +1,30 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "npm run start",
+      "url": [
+        "http://localhost:3000/",
+        "http://localhost:3000/docs",
+        "http://localhost:3000/docs/getting-started",
+        "http://localhost:3000/compare/typesense",
+        "http://localhost:3000/blog"
+      ],
+      "startServerReadyPattern": "Ready in",
+      "numberOfRuns": 2
+    },
+    "assert": {
+      "preset": "lighthouse:recommended",
+      "assertions": {
+        "categories:performance": ["warn", { "minScore": 0.85 }],
+        "categories:accessibility": ["error", { "minScore": 0.9 }],
+        "categories:seo": ["error", { "minScore": 0.9 }],
+        "unused-javascript": "off",
+        "uses-responsive-images": "off",
+        "csp-xss": "off"
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

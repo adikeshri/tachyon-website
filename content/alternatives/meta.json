@@ -1,0 +1,9 @@
+{
+  "title": "Alternatives",
+  "pages": [
+    "index",
+    "algolia-alternatives",
+    "elasticsearch-alternatives",
+    "lightweight-search-engines"
+  ]
+}

@@ -1,0 +1,66 @@
+---
+title: Tachyon vs. Algolia
+description: Self-hosted, open-source search versus Algolia's closed-source, fully-managed search-as-a-service.
+competitor: Algolia
+summary: Algolia is a closed-source, fully-managed search API you never operate yourself, priced on usage. Tachyon is open-source and self-hosted — you run it, you own the data, and there's no per-record or per-search bill.
+---
+
+Algolia and Tachyon aren't really substitutable along the same axis as the
+other comparisons on this page — Algolia isn't software you install, it's a
+hosted API you call. The decision here is less "which engine" and more
+"do you want to operate search yourself or pay someone else to."
+
+## At a glance
+
+| | Tachyon | Algolia |
+|---|---|---|
+| Source | Open source (Apache-2.0) | Closed source |
+| Deployment | Self-hosted (Docker, or build from source) | Hosted only — no self-hosting option |
+| Pricing model | Free, you provision the infrastructure | Usage-based (records + searches), commercial |
+| Data residency | Wherever you run it | Algolia's infrastructure |
+| Typo tolerance | Built in | Built in |
+| Faceting | Built in | Built in |
+| Relevance | BM25, transparent and tunable | Proprietary, tunable via dashboard/API |
+| Setup | Run a container, create a collection | Sign up, configure via dashboard/API |
+| Operational burden | Yours — you run and monitor it | None — Algolia operates it |
+| Client SDKs | TypeScript, Python, C# | Extensive, official SDKs for most languages/frameworks |
+
+## The actual question
+
+Algolia's pitch is that you never think about infrastructure: no server to
+run, no upgrades, no capacity planning — you send records and queries over
+HTTPS and Algolia handles the rest, at a price scaled to usage. Tachyon's
+pitch is the opposite: you run it yourself, on hardware you control, for
+free — in exchange for owning the operational burden Algolia takes off your
+plate.
+
+Neither is "better" in the abstract. If your team doesn't want to operate
+any infrastructure and the usage-based pricing is a rounding error against
+what you're building, Algolia removes an entire category of work. If you'd
+rather not send your data to a third party, want zero marginal cost as
+usage grows, or are building something you plan to self-host or ship as
+part of an on-prem product, Tachyon fits a shape Algolia structurally
+can't — it isn't for sale as a binary you run yourself.
+
+## Data and cost at scale
+
+Algolia's usage-based pricing means cost scales with records indexed and
+searches served — predictable at small scale, a real line item once you're
+indexing millions of records or serving high query volume. Tachyon has no
+per-record or per-search cost; the cost is whatever compute you provision to
+run it, which you control directly.
+
+## Choose Algolia when
+
+- You don't want to run or monitor any search infrastructure yourself.
+- You want a mature dashboard, extensive SDK coverage, and a support
+  contract from the vendor.
+- Usage-based pricing is acceptable at your expected scale.
+
+## Choose Tachyon when
+
+- You want to self-host — for cost, data residency, or because you're
+  shipping search as part of a product you distribute.
+- You want zero marginal cost per record or per search.
+- You want a transparent, tunable relevance function (BM25) instead of a
+  closed-source ranking system.

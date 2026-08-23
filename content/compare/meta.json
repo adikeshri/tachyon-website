@@ -1,0 +1,12 @@
+{
+  "title": "Compare",
+  "pages": [
+    "index",
+    "typesense",
+    "meilisearch",
+    "elasticsearch",
+    "opensearch",
+    "algolia",
+    "postgres-full-text-search"
+  ]
+}

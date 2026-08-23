@@ -1,0 +1,65 @@
+---
+title: Tachyon vs. OpenSearch
+description: How a single-binary Rust search engine compares to OpenSearch, the AWS-led, Apache-2.0 fork of Elasticsearch.
+competitor: OpenSearch
+summary: OpenSearch inherits Elasticsearch's distributed, JVM-based architecture under an Apache-2.0 license. Tachyon shares the license but not the architecture — single node, single binary, no JVM.
+---
+
+OpenSearch is the Apache-2.0-licensed fork of Elasticsearch 7.10, started by
+AWS in 2021 after Elastic moved to a source-available license. It inherits
+Elasticsearch's architecture almost entirely: Lucene under the hood, a JVM
+runtime, and a distributed, sharded cluster model. Tachyon shares OpenSearch's
+license (Apache-2.0) but not its architecture.
+
+## At a glance
+
+| | Tachyon | OpenSearch |
+|---|---|---|
+| Language | Rust | Java (JVM) |
+| License | Apache-2.0 | Apache-2.0 |
+| Runtime dependency | None | JVM |
+| Distribution model | Single-node | Distributed, sharded, clustered by default |
+| Relevance | BM25 | BM25 (via Lucene) |
+| Faceting | Built in | Aggregations framework |
+| Vector / hybrid search | No — [see Roadmap](/roadmap) | Yes (k-NN plugin) |
+| Analytics / dashboards | No | Yes (OpenSearch Dashboards) |
+| Operational footprint | One process, no coordination | Cluster, master nodes, shard allocation, JVM tuning |
+| Managed offering | No | Amazon OpenSearch Service, and others |
+| Governed by | — | Linux Foundation (OpenSearch Software Foundation) |
+
+## Same license, different weight class
+
+If your reason for looking past Elasticsearch was specifically its license,
+OpenSearch is the closer like-for-like swap — same license as Tachyon, same
+general capability envelope as Elasticsearch. But it inherits the same
+operational weight: a JVM, cluster coordination, shard/replica planning.
+Tachyon's Apache-2.0 license comes with none of that — one binary, no cluster
+protocol.
+
+Practically, choosing between Tachyon and OpenSearch on architecture grounds
+is the same decision as choosing between Tachyon and Elasticsearch — see
+[Tachyon vs. Elasticsearch](/compare/elasticsearch) for the operational
+footprint comparison, which applies here almost unchanged.
+
+## Where OpenSearch pulls ahead
+
+OpenSearch has a mature aggregations framework, k-NN/vector search, security
+plugins, and OpenSearch Dashboards (its Kibana equivalent) — a materially
+broader feature set than Tachyon's, by design. If you need log analytics,
+observability dashboards, or vector search alongside lexical search,
+OpenSearch does that; Tachyon is scoped to lexical full-text search only.
+
+## Choose OpenSearch when
+
+- You need a distributed cluster, sharding, or want to scale past a single
+  node.
+- You need the aggregation framework, vector/k-NN search, or Dashboards for
+  observability.
+- You're already on AWS and want a managed OpenSearch Service instance.
+
+## Choose Tachyon when
+
+- Your corpus fits on a single node and you'd rather not run cluster
+  operations for something that doesn't need them.
+- You don't want a JVM in your stack.
+- You want an Apache-2.0 engine scoped to search, not search-plus-analytics.

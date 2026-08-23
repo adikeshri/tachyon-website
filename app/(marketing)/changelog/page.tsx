@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
 import { changelogSource } from "@/lib/source.changelog";
 import { getMDXComponents } from "@/components/mdx";
 import { GITHUB_URL } from "@/lib/github";
+import { itemListJsonLd, jsonLdScriptProps } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Changelog",
@@ -23,9 +24,21 @@ export default function ChangelogPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <script
+        {...jsonLdScriptProps(
+          itemListJsonLd({
+            name: "Tachyon Changelog",
+            items: entries.map((entry) => ({ name: entry.data.title, url: entry.url })),
+          }),
+        )}
+      />
       <h1 className="text-3xl font-semibold tracking-tight">Changelog</h1>
       <p className="mt-4 text-lg text-muted-foreground">
-        Release history for Tachyon and its SDKs, newest first.
+        Release history for Tachyon and its SDKs, newest first. Subscribe via{" "}
+        <a href="/changelog/rss.xml" className="text-accent hover:underline">
+          RSS
+        </a>
+        .
       </p>
 
       {entries.length === 0 ? (
@@ -48,7 +61,7 @@ export default function ChangelogPage() {
       ) : (
         <ol className="mt-12 flex flex-col gap-9 border-l border-border pl-6 sm:pl-8">
           {entries.map((entry) => {
-            const { title, description, date, url, kind } = entry.data;
+            const { title, description, date, kind } = entry.data;
             const isSdk = kind === "sdk";
             const MDX = entry.data.body;
 
@@ -79,18 +92,12 @@ export default function ChangelogPage() {
                   </time>
                 </div>
 
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mt-1.5 inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight hover:text-accent"
+                <Link
+                  href={entry.url}
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight hover:text-accent"
                 >
                   {title}
-                  <ExternalLink
-                    className="size-3.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
-                    aria-hidden
-                  />
-                </a>
+                </Link>
 
                 <p className="mt-1 text-sm text-muted-foreground">{description}</p>
 

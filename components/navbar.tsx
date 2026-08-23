@@ -13,6 +13,8 @@ import { trackEvent } from "@/lib/analytics";
 const links = [
   { href: "/docs", label: "Docs" },
   { href: "/api", label: "API" },
+  { href: "/blog", label: "Blog" },
+  { href: "/compare", label: "Compare" },
   { href: "/benchmarks", label: "Benchmarks" },
   { href: "/architecture", label: "Architecture" },
   { href: "/roadmap", label: "Roadmap" },

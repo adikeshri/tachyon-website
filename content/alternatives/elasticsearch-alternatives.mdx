@@ -1,0 +1,65 @@
+---
+title: 5 self-hosted Elasticsearch alternatives for application search
+description: Lighter-weight, self-hosted options when you need application search — not a log analytics platform — and don't want to run a JVM cluster for it.
+category: Elasticsearch alternatives
+---
+
+A lot of Elasticsearch deployments exist purely to power application search:
+search a product catalog, a docs site, a support ticket queue. If that's the
+whole job, a JVM cluster with shard management and heap tuning is a lot of
+operational surface for what you actually need. Here are five self-hosted
+alternatives worth knowing about, and where each one still falls short of
+what Elasticsearch/OpenSearch bring to the table.
+
+## OpenSearch
+
+If your reason for looking away from Elasticsearch is specifically its
+licensing history, OpenSearch is the closest like-for-like swap: Apache-2.0,
+AWS-led, same Lucene-based architecture, same JVM and cluster model. You
+keep the full aggregation framework, vector/k-NN search, and Dashboards —
+you just don't inherit Elastic's license terms. See
+[Tachyon vs. OpenSearch](/compare/opensearch) if you're additionally
+weighing whether you need the distributed/JVM footprint at all.
+
+## Typesense
+
+Open source (GPL-3.0), single binary, RAM-resident index, typo tolerance
+and faceting built in, plus vector/hybrid and geo search. No aggregation
+framework, no log analytics — purely application search, with a much
+smaller operational footprint than Elasticsearch. See
+[Tachyon vs. Typesense](/compare/typesense).
+
+## Meilisearch
+
+Open source (MIT), Rust, built on LMDB, with vector/hybrid and geo search
+and a ranking pipeline tuned for instant-search UX. Same trade as Typesense:
+none of Elasticsearch's analytics surface, a much smaller thing to run. See
+[Tachyon vs. Meilisearch](/compare/meilisearch).
+
+## Quickwit
+
+Rust-based, built around search over object storage — a genuinely different
+architecture from the others here, aimed at cost-efficient search over huge,
+mostly-cold datasets (its roots are in distributed tracing/log search). The
+closest thing on this list to "Elasticsearch's actual original use case,
+minus the JVM," if that's specifically what you need.
+
+## Tachyon
+
+Open source (Apache-2.0), Rust, single binary, BM25 relevance ranking with
+typo tolerance always on. No aggregations, no analytics platform, no
+clustering yet ([Roadmap](/roadmap)) — the tradeoff for the smallest
+possible footprint: one process, no JVM, no shard management. If what you
+were actually using Elasticsearch for is "rank and filter a document
+collection well," not "run Kibana dashboards over log data," this is the
+end of that spectrum. See [Architecture](/architecture) for how it's built.
+
+## Picking between them
+
+If licensing is the only issue and you need to keep Elasticsearch's full
+feature set, OpenSearch is the direct swap. If application search was the
+whole job and you want out of JVM/cluster operations entirely, Typesense,
+Meilisearch, or Tachyon are all real options — pick based on whether you
+need vector/geo search today (Typesense, Meilisearch) or want the smallest
+possible surface and can wait on those (Tachyon). If your dataset is huge
+and mostly cold, Quickwit is worth a look regardless of the others.

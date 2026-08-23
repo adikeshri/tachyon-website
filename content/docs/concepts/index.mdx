@@ -21,24 +21,32 @@ A named, typed value on a document, declared on the collection's schema —
 filterable, sortable, or facetable if the schema says so explicitly; text is
 always searched.
 
-## Index
+## Inverted index
 
-The inverted index maps tokens to the documents containing them, built as
-documents are added. It's what makes full-text search fast: instead of
-scanning every document, Tachyon looks up the (typically short) list of
-documents containing a given term.
+The data structure that maps tokens to the documents containing them, built
+as documents are added — what makes full-text search fast, because a query
+looks up a short list of matching documents instead of scanning every one.
+See [Inverted Index](/docs/concepts/inverted-index) for how Tachyon's is
+laid out on disk.
 
 ## Token
 
 The unit the tokenizer produces from text: roughly, a run of alphanumeric
 characters, lowercased and Unicode-normalized. Tachyon does not stem words or
-strip stop words — `"running"` and `"run"` are different tokens.
+strip stop words — `"running"` and `"run"` are different tokens. See
+[Tokenization](/docs/concepts/tokenization) for the exact rules.
 
 ## Ranking
 
 Search results are scored with BM25, a standard lexical relevance function
 that rewards term frequency in a document while discounting terms that are
 common across the whole collection. See [Relevance & BM25](/docs/relevance-bm25).
+
+## Block-max WAND
+
+The query execution strategy that skips postings blocks provably incapable
+of ranking in the top results, without changing which documents end up
+there. See [Block-max WAND](/docs/concepts/block-max-wand).
 
 ## Filter
 
@@ -52,9 +60,16 @@ A count of how many matching documents hold each value of a field declared
 `facet: true` — the data behind a "Brand (12) / Category (8)" style sidebar.
 See [Faceting](/docs/faceting).
 
+## Write-ahead log
+
+The append-only, checksummed log every write hits before it's acknowledged,
+replayed on startup to recover anything not yet flushed to a segment. See
+[Write-Ahead Log](/docs/concepts/write-ahead-log).
+
 ## Segment
 
 An immutable, memory-mapped chunk of a collection's index on disk. New
 documents accumulate in memory (a *memtable*) and are periodically flushed
 into a new segment; segments are later folded together by a background
-merge. See [Persistence](/docs/persistence).
+merge. See [Segment Merging](/docs/concepts/segment-merging) and
+[Persistence](/docs/persistence).

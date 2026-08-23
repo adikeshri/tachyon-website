@@ -7,12 +7,11 @@ export function Hero() {
   return (
     <section className="mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6 sm:py-32">
       <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-        Fast, lightweight search built in Rust.
+        Tachyon — the open-source search engine built in Rust.
       </h1>
       <p className="mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
-        Tachyon is an open-source search engine designed for fast full-text
-        search without the operational complexity of heavyweight search
-        infrastructure.
+        Fast, self-hosted full-text search without the operational
+        complexity of heavyweight search infrastructure.
       </p>
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         <Link

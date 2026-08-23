@@ -10,13 +10,25 @@ const columns = [
       { href: "/api", label: "API Reference" },
       { href: "/benchmarks", label: "Benchmarks" },
       { href: "/architecture", label: "Architecture" },
+      { href: "/faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Compare",
+    links: [
+      { href: "/compare", label: "vs. other engines" },
+      { href: "/compare/typesense", label: "vs. Typesense" },
+      { href: "/compare/elasticsearch", label: "vs. Elasticsearch" },
+      { href: "/alternatives", label: "Alternatives" },
     ],
   },
   {
     title: "Project",
     links: [
+      { href: "/blog", label: "Blog" },
       { href: "/roadmap", label: "Roadmap" },
       { href: "/changelog", label: "Changelog" },
+      { href: "/about", label: "About" },
       { href: GITHUB_URL, label: "GitHub", external: true },
     ],
   },
@@ -36,7 +48,7 @@ export function Footer() {
             under Apache-2.0.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:gap-16">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-12">
           {columns.map((col) => (
             <div key={col.title}>
               <div className="text-sm font-medium text-foreground">{col.title}</div>

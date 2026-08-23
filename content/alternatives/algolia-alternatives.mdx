@@ -1,0 +1,78 @@
+---
+title: 6 open-source Algolia alternatives, compared
+description: Self-hosted, open-source options if you want Algolia-style search UX without a usage-based bill to a third party.
+category: Algolia alternatives
+---
+
+Algolia is a strong product — fast, polished, low-effort to integrate. The
+reasons people look for an alternative are almost always one of: usage-based
+pricing that scales uncomfortably with growth, wanting the data to stay on
+infrastructure you control, or needing to ship search as part of something
+you distribute rather than a service you call. Here are six open-source
+options, evaluated honestly, including where each one falls short of what
+Algolia does out of the box.
+
+## Typesense
+
+Open source (GPL-3.0), written in C++, RAM-resident index for speed, typo
+tolerance and faceting built in, plus vector/hybrid and geo search that
+Tachyon doesn't have yet. The closest architectural sibling to Tachyon on
+this list — see [Tachyon vs. Typesense](/compare/typesense) for the detailed
+comparison. Has a managed cloud option (Typesense Cloud) if you want hosted
+without going back to closed-source.
+
+## Meilisearch
+
+Open source (MIT), written in Rust, built on LMDB, with a proprietary
+ranking-rule pipeline tuned specifically for instant-as-you-type UX — often
+the closest *feel* to Algolia's search-as-you-type experience of anything on
+this list. Also has vector/hybrid and geo search. See
+[Tachyon vs. Meilisearch](/compare/meilisearch).
+
+## Elasticsearch / OpenSearch
+
+Not built for this use case specifically, but both can serve it. Elasticsearch
+now offers AGPL alongside its other licenses; OpenSearch is Apache-2.0
+throughout. Both bring a JVM, cluster coordination, and a far bigger feature
+surface (aggregations, dashboards, vector search) than Algolia-style
+application search actually needs — worth it if you already need that
+surface for other reasons, overkill if you don't. See
+[Tachyon vs. Elasticsearch](/compare/elasticsearch) and
+[Tachyon vs. OpenSearch](/compare/opensearch).
+
+## Quickwit
+
+Open source (AGPL/Apache dual, check current terms), Rust-based, and built
+specifically for cost-efficient search over object storage (S3-compatible)
+rather than local disk — a strong fit if your corpus is huge and mostly
+cold, and you want to avoid provisioning fast local storage for all of it.
+Architecturally closer to a log-search engine (it grew out of the
+distributed-tracing/observability space) than an application-search engine.
+
+## Sonic
+
+A lightweight, Rust-based search index with a very small feature set and a
+minimal custom protocol rather than a REST API. Worth knowing about if you
+want something smaller than any full search engine and are willing to build
+more of the search experience yourself — closer to a search *library* with a
+server wrapper than a full application-search product.
+
+## Tachyon
+
+Open source (Apache-2.0), written in Rust, single binary, BM25 relevance
+with typo tolerance on by default, faceting and filtering built in. No
+vector search, no geo search, no clustering yet — see the
+[Roadmap](/roadmap) for what's planned. Where Tachyon fits: you want
+self-hosted lexical search with a transparent relevance function, an
+Apache-2.0 license, and the smallest possible operational footprint — one
+process, one REST API, nothing else running alongside it. See
+[Getting Started](/docs/getting-started) to try it.
+
+## Picking between them
+
+If you want the broadest feature parity with Algolia today (vector search,
+geo, hosted option), Typesense or Meilisearch are the closer matches. If you
+already need log/analytics infrastructure, Elasticsearch or OpenSearch do
+double duty. If your corpus is enormous and mostly cold, look at Quickwit.
+If you want the smallest, most auditable single-purpose engine and don't
+need vector or geo search yet, that's where Tachyon fits.

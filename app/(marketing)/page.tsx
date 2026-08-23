@@ -6,6 +6,12 @@ import { FeatureGrid } from "@/components/feature-grid";
 import { CodeBlock } from "@/components/code-block";
 import { QueryPipelineDiagram } from "@/components/architecture-diagram";
 import { GithubStatsBadge } from "@/components/github-stats-badge";
+import { getRepoStats } from "@/lib/github";
+import {
+  softwareApplicationJsonLd,
+  softwareSourceCodeJsonLd,
+  jsonLdScriptProps,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -32,9 +38,17 @@ const indexDocumentsExample = `curl -X POST localhost:8108/collections/products/
 
 const searchExample = `curl 'localhost:8108/collections/products/search?q=wireless+mouse'`;
 
-export default function Home() {
+export default async function Home() {
+  const stats = await getRepoStats();
+
   return (
     <>
+      <script
+        {...jsonLdScriptProps([
+          softwareApplicationJsonLd({ version: stats?.latestRelease }),
+          softwareSourceCodeJsonLd(),
+        ])}
+      />
       <Hero />
 
       <section className="mx-auto max-w-3xl px-4 py-8 text-center sm:px-6">
