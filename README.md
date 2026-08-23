@@ -86,11 +86,9 @@ what's wired up:
 Everything above is implemented in-repo. What's left needs an account,
 credential, or action outside this codebase:
 
-- **Production domain isn't finalized.** `lib/site.ts` defaults to
-  `https://tachyonsearch.dev` — set `NEXT_PUBLIC_SITE_URL` once a real
-  domain is registered and confirmed owned. `tachyon.dev` currently
-  resolves to a Namecheap parking IP and does not appear to be owned by
-  this project.
+- **Production domain**: `https://tachyon.adityakeshri.com` — set as the
+  default in `lib/site.ts`. Override with `NEXT_PUBLIC_SITE_URL` for
+  preview/staging deploys.
 - **Google Search Console / Bing Webmaster Tools** aren't verified — set
   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION`
   once you've created the properties.

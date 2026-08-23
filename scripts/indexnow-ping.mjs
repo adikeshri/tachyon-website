@@ -8,7 +8,7 @@
 // and reachable at https://<site>/<INDEXNOW_KEY>.txt — see SEO-PLAN.md
 // Phase 0.4. This is a manual/CI utility, not called by the app itself.
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tachyonsearch.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tachyon.adityakeshri.com";
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY ?? "2abfb45c11b804b443a42876a7e71fb8";
 
 const host = new URL(SITE_URL).hostname;

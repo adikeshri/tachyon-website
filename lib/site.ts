@@ -1,5 +1,5 @@
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tachyonsearch.dev"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tachyon.adityakeshri.com"
 ).replace(/\/$/, "");
 
 export const siteName = "Tachyon";
